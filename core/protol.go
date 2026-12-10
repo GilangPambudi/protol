@@ -121,7 +121,7 @@ func (n *Node) watch(ctx context.Context, listener Listener) {
 			n.lastError = ""
 		}
 		n.mu.Unlock()
-		if note.State != nil || note.SelfChange != nil || note.LoginFinished != nil || note.BrowseToURL != nil || note.ErrMessage != nil || note.NetMap != nil {
+		if note.State != nil || note.SelfChange != nil || note.LoginFinished != nil || note.BrowseToURL != nil || note.ErrMessage != nil {
 			listener.Changed()
 		}
 	}
