@@ -4,7 +4,7 @@
 
 Other machines on your tailnet send their traffic to the phone, and it leaves through the phone's own internet connection. A typical use is giving a cloud server a home IP address for sites that block datacenter IPs, such as video downloads from YouTube.
 
-> **Status: in development.** No release yet. The first APK will be published on the [Releases](https://github.com/GilangPambudi/protol/releases) page.
+> **Status: v0.1.0 released.** Download the APK from the [Releases](https://github.com/GilangPambudi/protol/releases) page.
 
 ## Why
 
@@ -88,7 +88,7 @@ If MagicDNS is off on the client, use the phone's `100.x.y.z` address from the S
 
 ## Building from source
 
-Every push is built by [GitHub Actions](.github/workflows/build.yml); a tag `v*` also publishes a release. To build locally you need Go (the version in `core/go.mod`), the Android SDK and NDK, and JDK 17 or later.
+Every push is built by [GitHub Actions](.github/workflows/build.yml); a tag `v*`, or a manual run with a `version` input, also publishes a release. To build locally you need Go (the version in `core/go.mod`), the Android SDK and NDK, and JDK 17 or later.
 
 ```
 core/   Go: tsnet node, HTTP proxy, access filter, bound to Android with gomobile
@@ -119,10 +119,11 @@ Without signing secrets the APK is signed with the shared debug key in `signing/
 
 ## Roadmap
 
-1. Core prototype: join the tailnet and serve the proxy
-2. Service and security: foreground service, start on boot, network changes, allow list, private address block
-3. Interface: Status, Log and Settings screens, onboarding, themes
-4. Polish and first signed release
+1. Core prototype: join the tailnet and serve the proxy (done)
+2. Service and security: foreground service, start on boot, network changes, allow list, private address block (done)
+3. Interface: Status, Log and Settings screens, onboarding, themes (done)
+4. First release, v0.1.0 (done)
+5. Long-run testing on a real phone and fixes from it
 
 ## Credits
 
