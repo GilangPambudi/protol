@@ -59,8 +59,9 @@ The core is written in Go and bound to Android with gomobile. The app around it 
 2. Install the APK from [Releases](https://github.com/GilangPambudi/protol/releases).
 3. Open Protol, paste the auth key and pick a device name (default `protol-m23`).
 4. Allow notifications and set battery use to **Unrestricted**. On Samsung phones, also add Protol to **Never sleeping apps** in the battery settings.
-5. In the Tailscale admin console, turn off key expiry for the new device so it never drops off the tailnet.
-6. Point your client at the phone's tailnet address:
+5. Tap **Join tailnet**, then tick the devices that may use the proxy. With none ticked, every request is refused.
+6. In the Tailscale admin console, turn off key expiry for the new device so it never drops off the tailnet.
+7. Point your client at the phone's tailnet address:
 
 ```bash
 curl -x http://protol-m23:8888 https://ifconfig.me
@@ -87,18 +88,34 @@ If MagicDNS is off on the client, use the phone's `100.x.y.z` address from the S
 
 ## Building from source
 
-Builds run on GitHub Actions. To build locally you need:
-
-- Go (version pinned in `core/go.mod`)
-- [gomobile](https://pkg.go.dev/golang.org/x/mobile/cmd/gomobile)
-- Android SDK and NDK, JDK 17
-
-Planned layout:
+Every push is built by [GitHub Actions](.github/workflows/build.yml); a tag `v*` also publishes a release. To build locally you need Go (the version in `core/go.mod`), the Android SDK and NDK, and JDK 17 or later.
 
 ```
-core/   Go: tsnet node, HTTP proxy, access filter (built into an AAR with gomobile)
-app/    Kotlin and Compose: service, notifications, screens
+core/   Go: tsnet node, HTTP proxy, access filter, bound to Android with gomobile
+app/    Kotlin and Compose: foreground service, notification, screens
 ```
+
+1. Test the core:
+
+```bash
+cd core && go test ./...
+```
+
+2. Build the core into an Android library:
+
+```bash
+cd core
+go build -o ../build/gobin/ golang.org/x/mobile/cmd/gomobile golang.org/x/mobile/cmd/gobind
+PATH="$PWD/../build/gobin:$PATH" ANDROID_NDK_HOME=/path/to/ndk gomobile bind -target=android/arm64 -androidapi 29 -javapkg dev.pambudi.protol -o ../app/libs/protol-core.aar .
+```
+
+3. Build the APK:
+
+```bash
+./gradlew assembleRelease
+```
+
+Without signing secrets the APK is signed with the shared debug key in `signing/`, so each build installs over the previous one. To sign with your own key, set the repository secrets `PROTOL_KEYSTORE_BASE64`, `PROTOL_KEYSTORE_PASSWORD`, `PROTOL_KEY_ALIAS` and `PROTOL_KEY_PASSWORD`.
 
 ## Roadmap
 
@@ -110,6 +127,10 @@ app/    Kotlin and Compose: service, notifications, screens
 ## Credits
 
 - [tsnet](https://tailscale.com/kb/1244/tsnet) by Tailscale
-- [tsnet-android](https://github.com/jacobtabak/tsnet-android) by Jacob Tabak (BSD 3-Clause), for running tsnet inside an Android app sandbox
+- [tsnet-android](https://github.com/jacobtabak/tsnet-android) by Jacob Tabak, for running tsnet inside an Android app sandbox. `core/netmon.go` is adapted from it under the BSD 3-Clause license, kept in [third_party/tsnet-android-LICENSE](third_party/tsnet-android-LICENSE).
 
 Protol is not affiliated with or endorsed by Tailscale Inc.
+
+## License
+
+[MIT](LICENSE)

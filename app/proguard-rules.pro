@@ -1,0 +1,4 @@
+-keep class go.** { *; }
+-keep class dev.pambudi.protol.core.** { *; }
+-keep @kotlinx.serialization.Serializable class dev.pambudi.protol.data.** { *; }
+-dontwarn go.**
