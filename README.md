@@ -1,4 +1,4 @@
-# protol
+# Protol
 
 **Proxy protocol.** One Android app that turns a phone into an HTTP proxy for your [Tailscale](https://tailscale.com) tailnet.
 
@@ -13,14 +13,14 @@ Doing this today takes two apps on the phone, kept alive together:
 1. The Tailscale app, to join the tailnet
 2. Termux running a proxy server
 
-If Android stops either one, the proxy is gone. protol puts both jobs into a single app, and it does not use Android's VPN slot.
+If Android stops either one, the proxy is gone. Protol puts both jobs into a single app, and it does not use Android's VPN slot.
 
 ## How it works
 
 ```mermaid
 flowchart LR
     A[Client on your tailnet<br/>server, laptop] -- "HTTP proxy, port 8888<br/>over WireGuard" --> B
-    subgraph B[Android phone: protol]
+    subgraph B[Android phone: Protol]
         direction TB
         C[tsnet node<br/>own tailnet device] --> D[Access filter<br/>allowed nodes, no private IPs]
         D --> E[Outbound dialer]
@@ -28,7 +28,7 @@ flowchart LR
     E -- "phone's Wi-Fi" --> F[Internet]
 ```
 
-1. protol embeds [tsnet](https://tailscale.com/kb/1244/tsnet), Tailscale's Go library, so the app joins your tailnet as its own device with a userspace network stack. No VPN permission is needed.
+1. Protol embeds [tsnet](https://tailscale.com/kb/1244/tsnet), Tailscale's Go library, so the app joins your tailnet as its own device with a userspace network stack. No VPN permission is needed.
 2. It listens on port **8888 on the tailnet side only**. Nothing is opened on your Wi-Fi or the internet.
 3. Each request is checked: the caller must be an allowed node, and the destination must not be a private or local address.
 4. Allowed requests go out through the phone's normal connection, so the destination sees the phone's IP.
@@ -57,8 +57,8 @@ The core is written in Go and bound to Android with gomobile. The app around it 
 
 1. In the Tailscale admin console, create an auth key.
 2. Install the APK from [Releases](https://github.com/GilangPambudi/protol/releases).
-3. Open protol, paste the auth key and pick a device name (default `protol-m23`).
-4. Allow notifications and set battery use to **Unrestricted**. On Samsung phones, also add protol to **Never sleeping apps** in the battery settings.
+3. Open Protol, paste the auth key and pick a device name (default `protol-m23`).
+4. Allow notifications and set battery use to **Unrestricted**. On Samsung phones, also add Protol to **Never sleeping apps** in the battery settings.
 5. In the Tailscale admin console, turn off key expiry for the new device so it never drops off the tailnet.
 6. Point your client at the phone's tailnet address:
 
@@ -82,7 +82,7 @@ If MagicDNS is off on the client, use the phone's `100.x.y.z` address from the S
 ## Limitations
 
 - Speed depends on the phone's upload bandwidth and on whether Tailscale finds a direct path. A relayed (DERP) connection is much slower.
-- If the phone moves to mobile data, the exit IP becomes the carrier's. protol can pause itself when that happens.
+- If the phone moves to mobile data, the exit IP becomes the carrier's. Protol can pause itself when that happens.
 - Some phone makers stop background apps aggressively. The battery settings in Setup are required, not optional.
 
 ## Building from source
@@ -112,4 +112,4 @@ app/    Kotlin and Compose: service, notifications, screens
 - [tsnet](https://tailscale.com/kb/1244/tsnet) by Tailscale
 - [tsnet-android](https://github.com/jacobtabak/tsnet-android) by Jacob Tabak (BSD 3-Clause), for running tsnet inside an Android app sandbox
 
-protol is not affiliated with or endorsed by Tailscale Inc.
+Protol is not affiliated with or endorsed by Tailscale Inc.
