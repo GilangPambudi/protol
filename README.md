@@ -1,10 +1,23 @@
+<div align="center">
+
 # Protol
 
-**Proxy protocol.** One Android app that turns a phone into an HTTP proxy for your [Tailscale](https://tailscale.com) tailnet.
+**Turn an Android phone into an HTTP proxy for your [Tailscale](https://tailscale.com) tailnet.**
+
+[![Latest release](https://img.shields.io/github/v/release/GilangPambudi/protol?style=flat-square&label=Release&color=2E7D32)](https://github.com/GilangPambudi/protol/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/GilangPambudi/protol/build.yml?branch=main&style=flat-square&label=Build)](https://github.com/GilangPambudi/protol/actions/workflows/build.yml)
+![Android 10+](https://img.shields.io/badge/Android-10%2B%20(API%2029)-1B7F5C?style=flat-square)
+![Go](https://img.shields.io/badge/Go-tsnet%20%2B%20gomobile-00ADD8?style=flat-square)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+
+[Download APK](https://github.com/GilangPambudi/protol/releases/latest) · [How it works](#how-it-works) · [Setup](#setup) · [Building from source](#building-from-source)
+
+</div>
+
+---
 
 Other machines on your tailnet send their traffic to the phone, and it leaves through the phone's own internet connection. A typical use is giving a cloud server a home IP address for sites that block datacenter IPs, such as video downloads from YouTube.
-
-> **Status: v0.1.0 released.** Download the APK from the [Releases](https://github.com/GilangPambudi/protol/releases) page.
 
 ## Why
 
