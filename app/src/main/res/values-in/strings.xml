@@ -168,4 +168,25 @@
     <string name="notif_running">Berjalan · %1$d request hari ini</string>
     <string name="notif_starting">Memulai…</string>
     <string name="notif_paused">Dijeda karena data seluler</string>
+    <string name="update_app">Perbarui aplikasi</string>
+    <string name="update_current">Versi %1$s</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_latest">Sudah terbaru</string>
+    <string name="update_available_title">Versi %1$s tersedia</string>
+    <string name="update_now">Perbarui</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_no_notes">Tidak ada catatan rilis.</string>
+    <string name="update_downloading">Mengunduh %1$d%%</string>
+    <string name="update_installing">Menunggu Android memasang</string>
+    <string name="update_permission_title">Izinkan pemasangan</string>
+    <string name="update_permission_body">Android perlu izin sekali agar Protol bisa memasang pembaruannya sendiri. Nyalakan, lalu kembali ke sini.</string>
+    <string name="update_open_settings">Buka setelan</string>
+    <string name="update_failed_title">Pembaruan gagal</string>
+    <string name="update_err_network">Tidak bisa menghubungi GitHub. Periksa koneksi lalu coba lagi.</string>
+    <string name="update_err_none">Tidak ada rilis dengan APK.</string>
+    <string name="update_err_checksum">Unduhan tidak cocok dengan checksum-nya dan sudah dihapus.</string>
+    <string name="update_err_no_checksum">Rilis ini tidak punya file checksum, jadi tidak dipasang.</string>
+    <string name="update_err_install">Android tidak bisa memulai pemasangan.</string>
+    <string name="update_install_failed">Gagal memasang pembaruan</string>
+    <string name="update_debug_body">Ini build debug, jadi hanya memeriksa dan tidak pernah memasang. Pasang APK rilis saja.</string>
 </resources>

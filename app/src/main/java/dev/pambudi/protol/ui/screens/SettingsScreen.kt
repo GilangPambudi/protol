@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RestartAlt
@@ -80,7 +79,6 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.pambudi.protol.BuildConfig
 import dev.pambudi.protol.R
 import dev.pambudi.protol.data.AppStore
 import dev.pambudi.protol.data.MainTab
@@ -233,7 +231,7 @@ fun SettingsScreen() {
             )
 
             SectionTitle(stringResource(R.string.sec_about))
-            SettingRow(Icons.Filled.Info, stringResource(R.string.version), segmentShape(0, 2), subtitle = BuildConfig.VERSION_NAME)
+            UpdateRow(segmentShape(0, 2))
             SettingRow(
                 Icons.AutoMirrored.Filled.OpenInNew,
                 stringResource(R.string.source_code),

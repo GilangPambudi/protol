@@ -48,7 +48,7 @@ flowchart LR
 
 The core is written in Go and bound to Android with gomobile. The app around it is Kotlin with Jetpack Compose and Material 3 Expressive.
 
-## Features (version 1)
+## Features
 
 - Join a tailnet with an auth key; the device keeps its identity across restarts and updates
 - HTTP proxy with `CONNECT`, so HTTPS works
@@ -59,6 +59,8 @@ The core is written in Go and bound to Android with gomobile. The app around it 
 - Request log with host, size, duration and result; request contents are never stored
 - Self test that shows the exit IP seen from the internet
 - Light and dark themes, wallpaper colours, English and Indonesian
+- Floating pill navigation bar whose active marker fills the whole tab and slides with your swipe; a classic Material bar is also available
+- Updates itself from GitHub Releases: **Settings → Update app** checks the latest release, downloads the APK, verifies its SHA-256 and opens Android's install screen. It never checks on its own.
 
 ## Requirements
 
