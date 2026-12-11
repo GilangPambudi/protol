@@ -146,9 +146,9 @@
     <string name="nav_classic">Klasik</string>
     <string name="nav_classic_desc">Bar selebar layar di bawah</string>
     <string name="nav_pill">Pill</string>
-    <string name="nav_pill_desc">Pill melayang, penanda di belakang ikon</string>
+    <string name="nav_pill_desc">Pill melayang, ikon lebih besar</string>
     <string name="nav_pill_label">Pill, ikon dan label</string>
-    <string name="nav_pill_label_desc">Penanda membungkus ikon dan label</string>
+    <string name="nav_pill_label_desc">Pill melayang, ikon ringkas</string>
     <string name="nav_pill_center">Pill, tombol daya di tengah</string>
     <string name="nav_pill_center_desc">Mulai dan hentikan dari bar</string>
     <string name="tab_order">Urutan tab</string>

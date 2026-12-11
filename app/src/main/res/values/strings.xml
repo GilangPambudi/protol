@@ -148,9 +148,9 @@
     <string name="nav_classic">Classic</string>
     <string name="nav_classic_desc">Full-width bar at the bottom</string>
     <string name="nav_pill">Pill</string>
-    <string name="nav_pill_desc">Floating pill, marker behind the icon</string>
+    <string name="nav_pill_desc">Floating pill, larger icons</string>
     <string name="nav_pill_label">Pill, icon and label</string>
-    <string name="nav_pill_label_desc">Marker wraps the icon and its label</string>
+    <string name="nav_pill_label_desc">Floating pill, compact icons</string>
     <string name="nav_pill_center">Pill, power in the middle</string>
     <string name="nav_pill_center_desc">Start and stop from the bar</string>
     <string name="tab_order">Tab order</string>
