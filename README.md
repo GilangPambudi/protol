@@ -55,7 +55,7 @@ The core is written in Go and bound to Android with gomobile. The app around it 
 - Allow list of tailnet devices that may use the proxy
 - Private and local destinations always blocked (10/8, 172.16/12, 192.168/16, 127/8, 100.64/10, link-local)
 - Foreground service that survives the screen turning off, with an optional start on boot
-- Status screen: running or stopped, tailnet IP, direct or relayed connection, requests today
+- Status screen: running or stopped, tailnet IP, direct or relayed connection, requests today, data served today and all time
 - Request log with host, size, duration and result; request contents are never stored
 - Self test that shows the exit IP seen from the internet
 - Light and dark themes, wallpaper colours, English and Indonesian

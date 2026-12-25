@@ -195,6 +195,7 @@ fun StatusScreen(onOpenLog: () -> Unit) {
             TodayCard(
                 count = stats.count,
                 bytes = stats.bytes,
+                totalBytes = stats.totalBytes ?: 0L,
                 lastAt = stats.lastAt,
                 ip = engine.ipv4,
                 route = engine.route,
@@ -333,6 +334,7 @@ private fun LiveCard(host: String, count: Int) {
 private fun TodayCard(
     count: Int,
     bytes: Long,
+    totalBytes: Long,
     lastAt: Long,
     ip: String,
     route: String,
@@ -360,6 +362,8 @@ private fun TodayCard(
             InfoRow(stringResource(R.string.requests_today), "$count")
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             InfoRow(stringResource(R.string.data_served), formatBytes(bytes))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            InfoRow(stringResource(R.string.data_served_total), formatBytes(totalBytes))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             InfoRow(
                 stringResource(R.string.last_request),

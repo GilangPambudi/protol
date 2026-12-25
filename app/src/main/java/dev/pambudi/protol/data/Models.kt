@@ -90,4 +90,5 @@ data class Stats(
     val count: Int = 0,
     val bytes: Long = 0,
     val lastAt: Long = 0,
+    val totalBytes: Long? = null,
 )

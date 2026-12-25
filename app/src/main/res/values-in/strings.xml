@@ -60,6 +60,7 @@
     <string name="off">Mati</string>
     <string name="requests_today">Request</string>
     <string name="data_served">Data dilayani</string>
+    <string name="data_served_total">Total data dilayani</string>
     <string name="last_request">Request terakhir</string>
     <string name="tailnet_ip">IP tailnet</string>
     <string name="open_log">Buka log</string>

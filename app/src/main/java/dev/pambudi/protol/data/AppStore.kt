@@ -2,7 +2,9 @@ package dev.pambudi.protol.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,6 +49,7 @@ object AppStore {
         val entries: List<LogEntry> = read("log") ?: emptyList()
         _log.value = entries
         nextId = (entries.maxOfOrNull { it.id } ?: 0L) + 1
+        seedTotal()
         rollStats()
     }
 
@@ -92,7 +95,8 @@ object AppStore {
         write("log", _log.value)
         rollStats()
         if (entry.ok) {
-            _stats.update { it.copy(count = it.count + 1, bytes = it.bytes + entry.up + entry.down, lastAt = entry.time) }
+            val size = entry.up + entry.down
+            _stats.update { it.copy(count = it.count + 1, bytes = it.bytes + size, lastAt = entry.time, totalBytes = (it.totalBytes ?: 0L) + size) }
             write("stats", _stats.value)
         }
     }
@@ -102,10 +106,22 @@ object AppStore {
         write("log", _log.value)
     }
 
+    // Versions before the lifetime total kept only one day, so start from that day plus older requests still in the log.
+    private fun seedTotal() {
+        val stats = _stats.value
+        if (stats.totalBytes != null) return
+        val older = _log.value.filter { it.ok && dayOf(it.time) != stats.day }.sumOf { it.up + it.down }
+        _stats.value = stats.copy(totalBytes = stats.bytes + older)
+        write("stats", _stats.value)
+    }
+
+    private fun dayOf(millis: Long): String =
+        Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate().toString()
+
     private fun rollStats() {
         val today = LocalDate.now().toString()
         if (_stats.value.day != today) {
-            _stats.update { Stats(day = today, lastAt = it.lastAt) }
+            _stats.update { it.copy(day = today, count = 0, bytes = 0) }
             write("stats", _stats.value)
         }
     }

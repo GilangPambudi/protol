@@ -62,6 +62,7 @@
     <string name="off">Off</string>
     <string name="requests_today">Requests</string>
     <string name="data_served">Data served</string>
+    <string name="data_served_total">Data served, all time</string>
     <string name="last_request">Last request</string>
     <string name="tailnet_ip">Tailnet IP</string>
     <string name="open_log">Open log</string>
